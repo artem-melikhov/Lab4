@@ -1,0 +1,610 @@
+# Микрокоманды ROM; неуказанные управляющие поля равны нулю
+rom:
+- addr: 0
+  name: FETCH_ADDR
+  signals:
+    paddr_we: 1
+- addr: 1
+  name: FETCH_READ
+  signals:
+    pm_rd: 1
+- addr: 2
+  name: FETCH_IR
+  signals:
+    ir_we: 1
+    alu_a: PC
+    alu_b: FOUR
+    pc_we: 1
+- addr: 3
+  name: DISPATCH
+  signals:
+    next_mode: DISPATCH
+- addr: 4
+  name: WB_ARITH
+  signals:
+    rf_we: 1
+    retire: 1
+    next_mode: FETCH
+- addr: 5
+  name: WB_LOGIC
+  signals:
+    rf_we: 1
+    retire: 1
+    next_mode: FETCH
+- addr: 6
+  name: WB_KEEP
+  signals:
+    rf_we: 1
+    retire: 1
+    next_mode: FETCH
+- addr: 7
+  name: LOAD_WB
+  signals:
+    rf_we: 1
+    wb_sel: DMDR
+    retire: 1
+    next_mode: FETCH
+- addr: 8
+  name: BRANCH_TAKEN
+  signals:
+    pc_we: 1
+    pc_sel: R
+    retire: 1
+    next_mode: FETCH
+- addr: 9
+  name: JUMP_COMMIT
+  signals:
+    pc_we: 1
+    pc_sel: R
+    rf_we: 1
+    wb_sel: PC
+    retire: 1
+    next_mode: FETCH
+- addr: 10
+  name: INPUT_WB
+  signals:
+    rf_we: 1
+    wb_sel: IODR
+    retire: 1
+    next_mode: FETCH
+- addr: 11
+  name: TRAP
+  signals:
+    stop: TRAP
+    next_mode: HOLD
+- addr: 12
+  name: NOP
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 16
+  name: HALT
+  signals:
+    stop: HALT
+    retire: 1
+    next_mode: HOLD
+- addr: 17
+  name: ADD_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 18
+  name: ADD_ALU
+  signals:
+    alu_op: ADD
+    alu_b: B
+    r_we: 1
+    flags_we: CZ
+    next_mode: JUMP
+    next_addr: 4
+- addr: 19
+  name: ADC_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 20
+  name: ADC_ALU
+  signals:
+    alu_op: ADC
+    alu_b: B
+    r_we: 1
+    flags_we: CZ
+    next_mode: JUMP
+    next_addr: 4
+- addr: 21
+  name: SUB_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 22
+  name: SUB_ALU
+  signals:
+    alu_op: SUB
+    alu_b: B
+    r_we: 1
+    flags_we: CZ
+    next_mode: JUMP
+    next_addr: 4
+- addr: 23
+  name: SBC_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 24
+  name: SBC_ALU
+  signals:
+    alu_op: SBC
+    alu_b: B
+    r_we: 1
+    flags_we: CZ
+    next_mode: JUMP
+    next_addr: 4
+- addr: 25
+  name: ADDI_REG
+  signals:
+    read_a: reg2
+    read_b: ZERO
+    ab_we: 1
+- addr: 26
+  name: ADDI_ALU
+  signals:
+    alu_op: ADD
+    alu_b: SIMM16
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 27
+  name: MUL_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 28
+  name: MUL_ALU
+  signals:
+    alu_op: MUL
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 29
+  name: DIV_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 30
+  name: DIV_ALU
+  signals:
+    alu_op: DIV
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 31
+  name: DIVU_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 32
+  name: DIVU_ALU
+  signals:
+    alu_op: DIVU
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 33
+  name: REM_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 34
+  name: REM_ALU
+  signals:
+    alu_op: REM
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 35
+  name: REMU_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 36
+  name: REMU_ALU
+  signals:
+    alu_op: REMU
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 37
+  name: AND_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 38
+  name: AND_ALU
+  signals:
+    alu_op: AND
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 39
+  name: OR_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 40
+  name: OR_ALU
+  signals:
+    alu_op: OR
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 41
+  name: XOR_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 42
+  name: XOR_ALU
+  signals:
+    alu_op: XOR
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 43
+  name: ORI_REG
+  signals:
+    read_a: reg2
+    read_b: ZERO
+    ab_we: 1
+- addr: 44
+  name: ORI_ALU
+  signals:
+    alu_op: OR
+    alu_b: UIMM16
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 45
+  name: LUI
+  signals:
+    alu_op: PASS_B
+    alu_a: ZERO
+    alu_b: HI16
+    r_we: 1
+    next_mode: JUMP
+    next_addr: 6
+- addr: 46
+  name: SHL_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 47
+  name: SHL_ALU
+  signals:
+    alu_op: SHL
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 48
+  name: SHR_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 49
+  name: SHR_ALU
+  signals:
+    alu_op: SHR
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 50
+  name: SAR_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 51
+  name: SAR_ALU
+  signals:
+    alu_op: SAR
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 52
+  name: SLT_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 53
+  name: SLT_ALU
+  signals:
+    alu_op: SLT
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 54
+  name: SLTU_REG
+  signals:
+    read_a: reg2
+    read_b: reg3
+    ab_we: 1
+- addr: 55
+  name: SLTU_ALU
+  signals:
+    alu_op: SLTU
+    alu_b: B
+    r_we: 1
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 5
+- addr: 56
+  name: LDW_REG
+  signals:
+    read_a: reg2
+    read_b: ZERO
+    ab_we: 1
+- addr: 57
+  name: LDW_ADDR
+  signals:
+    alu_b: SIMM16
+    daddr_we: 1
+- addr: 58
+  name: LDW_READ
+  signals:
+    dm_rd: 1
+    byte: 0
+    next_mode: JUMP
+    next_addr: 7
+- addr: 59
+  name: STW_REG
+  signals:
+    read_a: reg2
+    read_b: reg1
+    ab_we: 1
+- addr: 60
+  name: STW_ADDR
+  signals:
+    alu_b: SIMM16
+    daddr_we: 1
+- addr: 61
+  name: STW_WRITE
+  signals:
+    dm_wr: 1
+    byte: 0
+    retire: 1
+    next_mode: FETCH
+- addr: 62
+  name: LDB_REG
+  signals:
+    read_a: reg2
+    read_b: ZERO
+    ab_we: 1
+- addr: 63
+  name: LDB_ADDR
+  signals:
+    alu_b: SIMM16
+    daddr_we: 1
+- addr: 64
+  name: LDB_READ
+  signals:
+    dm_rd: 1
+    byte: 1
+    next_mode: JUMP
+    next_addr: 7
+- addr: 65
+  name: STB_REG
+  signals:
+    read_a: reg2
+    read_b: reg1
+    ab_we: 1
+- addr: 66
+  name: STB_ADDR
+  signals:
+    alu_b: SIMM16
+    daddr_we: 1
+- addr: 67
+  name: STB_WRITE
+  signals:
+    dm_wr: 1
+    byte: 1
+    retire: 1
+    next_mode: FETCH
+- addr: 68
+  name: BEQ_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 69
+  name: BEQ_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: EQ
+    next_mode: COND
+    next_addr: 8
+- addr: 70
+  name: BEQ_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 71
+  name: BNE_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 72
+  name: BNE_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: NE
+    next_mode: COND
+    next_addr: 8
+- addr: 73
+  name: BNE_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 74
+  name: BLT_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 75
+  name: BLT_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: LT
+    next_mode: COND
+    next_addr: 8
+- addr: 76
+  name: BLT_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 77
+  name: BLTU_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 78
+  name: BLTU_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: LTU
+    next_mode: COND
+    next_addr: 8
+- addr: 79
+  name: BLTU_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 80
+  name: BGE_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 81
+  name: BGE_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: GE
+    next_mode: COND
+    next_addr: 8
+- addr: 82
+  name: BGE_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 83
+  name: BGEU_REG
+  signals:
+    read_a: reg1
+    read_b: reg2
+    ab_we: 1
+- addr: 84
+  name: BGEU_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    cond: GEU
+    next_mode: COND
+    next_addr: 8
+- addr: 85
+  name: BGEU_NOT_TAKEN
+  signals:
+    retire: 1
+    next_mode: FETCH
+- addr: 86
+  name: JAL_TARGET
+  signals:
+    alu_a: PC
+    alu_b: SIMM16
+    r_we: 1
+    next_mode: JUMP
+    next_addr: 9
+- addr: 87
+  name: JALR_REG
+  signals:
+    read_a: reg2
+    read_b: ZERO
+    ab_we: 1
+- addr: 88
+  name: JALR_TARGET
+  signals:
+    alu_b: SIMM16
+    r_we: 1
+    next_mode: JUMP
+    next_addr: 9
+- addr: 89
+  name: INPUT_READ
+  signals:
+    io_rd: 1
+    next_mode: JUMP
+    next_addr: 10
+- addr: 90
+  name: OUTPUT_REG
+  signals:
+    read_a: ZERO
+    read_b: reg1
+    ab_we: 1
+- addr: 91
+  name: OUTPUT_WRITE
+  signals:
+    io_wr: 1
+    retire: 1
+    next_mode: FETCH

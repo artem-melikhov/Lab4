@@ -1,0 +1,177 @@
+name: asm_relocations
+mode: assembly_object
+filename: imports.asm
+sources:
+  imports.asm: |
+    .text
+    .global _start
+    _start:
+        la r1, message + 4
+        call worker
+        beq r1, r0, _start
+        jal r0, 0x100
+    .extern worker
+    .data
+    message:
+    .asciz "A"
+    .align 4
+    pointer:
+    .word message + 1, worker
+expected:
+  source: imports.asm
+  sections:
+    .text:
+      size: 20
+      alignment: 4
+      hex: 00 00 10 0f 00 00 11 0e 00 00 f0 1f 00 00 10 19 00 00 00 1f
+    .data:
+      size: 12
+      alignment: 4
+      hex: 41 00 00 00 00 00 00 00 00 00 00 00
+    .bss:
+      size: 0
+      alignment: 1
+      hex: ''
+  symbols:
+    _start:
+      section: .text
+      offset: 0
+      binding: global
+    worker:
+      section: null
+      offset: 0
+      binding: extern
+    message:
+      section: .data
+      offset: 0
+      binding: local
+    pointer:
+      section: .data
+      offset: 4
+      binding: local
+  relocations:
+  - section: .text
+    offset: 0
+    kind: HI16
+    symbol: message
+    addend: 4
+    space: dmem
+  - section: .text
+    offset: 4
+    kind: LO16
+    symbol: message
+    addend: 4
+    space: dmem
+  - section: .text
+    offset: 8
+    kind: PCREL16
+    symbol: worker
+    addend: 0
+    space: pmem
+  - section: .text
+    offset: 12
+    kind: PCREL16
+    symbol: _start
+    addend: 0
+    space: pmem
+  - section: .text
+    offset: 16
+    kind: PCREL16
+    symbol: null
+    addend: 256
+    space: pmem
+  - section: .data
+    offset: 4
+    kind: ABS32
+    symbol: message
+    addend: 1
+    space: dmem
+  - section: .data
+    offset: 8
+    kind: ABS32
+    symbol: worker
+    addend: 0
+    space: null
+  source_map:
+  - section: .text
+    offset: 0
+    file: imports.asm
+    line: 4
+    expansion: []
+  - section: .text
+    offset: 4
+    file: imports.asm
+    line: 4
+    expansion: []
+  - section: .text
+    offset: 8
+    file: imports.asm
+    line: 5
+    expansion: []
+  - section: .text
+    offset: 12
+    file: imports.asm
+    line: 6
+    expansion: []
+  - section: .text
+    offset: 16
+    file: imports.asm
+    line: 7
+    expansion: []
+  expanded:
+  - text: .text
+    file: imports.asm
+    line: 1
+    expansion: []
+  - text: .global _start
+    file: imports.asm
+    line: 2
+    expansion: []
+  - text: '_start:'
+    file: imports.asm
+    line: 3
+    expansion: []
+  - text: la r1, message + 4
+    file: imports.asm
+    line: 4
+    expansion: []
+  - text: call worker
+    file: imports.asm
+    line: 5
+    expansion: []
+  - text: beq r1, r0, _start
+    file: imports.asm
+    line: 6
+    expansion: []
+  - text: jal r0, 0x100
+    file: imports.asm
+    line: 7
+    expansion: []
+  - text: .extern worker
+    file: imports.asm
+    line: 8
+    expansion: []
+  - text: .data
+    file: imports.asm
+    line: 9
+    expansion: []
+  - text: 'message:'
+    file: imports.asm
+    line: 10
+    expansion: []
+  - text: .asciz "A"
+    file: imports.asm
+    line: 11
+    expansion: []
+  - text: .align 4
+    file: imports.asm
+    line: 12
+    expansion: []
+  - text: 'pointer:'
+    file: imports.asm
+    line: 13
+    expansion: []
+  - text: .word message + 1, worker
+    file: imports.asm
+    line: 14
+    expansion: []

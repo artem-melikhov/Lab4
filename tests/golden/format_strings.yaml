@@ -1,0 +1,11 @@
+name: format_strings
+mode: format_source
+sources:
+  main.asm: |2
+    .asciz   "A  B; C\"; D\\"  ;  string
+    .byte   ';'   ;  byte
+    ;  comment
+formatted: |2
+  .asciz "A  B; C\"; D\\"  ; string
+  .byte ';'  ; byte
+  ; comment

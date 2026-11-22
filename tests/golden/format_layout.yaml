@@ -1,0 +1,15 @@
+name: format_layout
+mode: format_source
+sources:
+  main.asm: |2
+       .text
+        main:
+      	add   r1,  r2, r3  ;  sum
+            halt
+           ;
+formatted: |2
+  .text
+  main:
+      add r1, r2, r3  ; sum
+      halt
+  ;

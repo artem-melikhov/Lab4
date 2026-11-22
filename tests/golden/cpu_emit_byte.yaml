@@ -1,0 +1,227 @@
+name: cpu_emit_byte
+mode: manual_image
+sources:
+  main.asm: |
+    .text
+    .global _start
+    _start:
+        li r1, 65
+        out r1, 1
+        halt
+image_hex: 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 10 0f 41 00 11 0e 01 00 10 22 00 00 00 23
+dump: |
+  AC4 image, entry=00000000
+
+  PMEM
+  00000000 - 0F100000 - lui r1, 0x0000
+  00000004 - 0E110041 - ori r1, r1, 0x0041
+  00000008 - 22100001 - out r1, 1
+  0000000C - 23000000 - halt
+
+  DMEM (.data)
+
+  BSS 00000000 + 0 bytes (zero-filled)
+input_hex: ''
+config:
+  pmem_size: 65536
+  dmem_size: 65536
+  max_ticks: 1000
+  source_map:
+    '0x0': main.asm:4
+    '0x4': main.asm:4
+    '0x8': main.asm:5
+    '0xc': main.asm:6
+initial:
+  pmem:
+    size: 65536
+    zero_fill: true
+    segments:
+    - address: 2
+      hex: 10 0f 41
+    - address: 6
+      hex: 11 0e 01
+    - address: 10
+      hex: 10 22
+    - address: 15
+      hex: '23'
+  dmem:
+    size: 65536
+    zero_fill: true
+    segments: []
+expected:
+  output_hex: '41'
+  remaining_hex: ''
+  stop_reason: halt
+  fault_detail: null
+  ticks: 24
+  instructions: 4
+  mpc: 16
+  registers:
+  - 0
+  - 65
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 65536
+  - 0
+  latches:
+    pc: 16
+    pmar: 12
+    pmdr: 587202560
+    ir: 587202560
+    a: 0
+    b: 65
+    r: 65
+    c: 0
+    z: 0
+    dmar: 0
+    dmdr: 0
+    iodr: 0
+  memories:
+    pmem:
+      size: 65536
+      zero_fill: true
+      segments:
+      - address: 2
+        hex: 10 0f 41
+      - address: 6
+        hex: 11 0e 01
+      - address: 10
+        hex: 10 22
+      - address: 15
+        hex: '23'
+    dmem:
+      size: 65536
+      zero_fill: true
+      segments: []
+  trace: |
+    tick=000001 ip=00000000 pc=00000000 ir=00000000 mpc=00->01 word=0000002000000000 op=<fetch>
+      sig=paddr_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=00000000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000002 ip=00000000 pc=00000000 ir=00000000 mpc=01->02 word=0000004000000000 op=<fetch>
+      sig=pm_rd=1 cond=- retire=0 instructions=0 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=pmem.R4@00000000=0F100000 io=- input_left=0
+    tick=000003 ip=00000000 pc=00000004 ir=0F100000 mpc=02->03 word=0000008800680000 op=lui r1, 0x0000
+      sig=alu_a=1,alu_b=3,pc_we=1,ir_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=00000004/C0/Z0 rf=- mem=- io=- input_left=0
+    tick=000004 ip=00000000 pc=00000004 ir=0F100000 mpc=03->2D word=0000000000000200 op=lui r1, 0x0000
+      sig=next_mode=2 cond=- retire=0 instructions=0 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000005 ip=00000000 pc=00000004 ir=0F100000 mpc=2D->06 word=0000000020944106 op=lui r1, 0x0000
+      sig=next_addr=6,next_mode=1,alu_op=17,alu_a=2,alu_b=4,r_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=00000000/C0/Z1 rf=- mem=- io=- input_left=0
+    tick=000006 ip=00000000 pc=00000004 ir=0F100000 mpc=06->00 word=0000400100000300 op=lui r1, 0x0000
+      sig=next_mode=3,rf_we=1,retire=1 cond=- retire=1 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000000 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=r1=00000000 mem=- io=- input_left=0
+    tick=000007 ip=00000004 pc=00000004 ir=0F100000 mpc=00->01 word=0000002000000000 op=<fetch>
+      sig=paddr_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0F100000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000008 ip=00000004 pc=00000004 ir=0F100000 mpc=01->02 word=0000004000000000 op=<fetch>
+      sig=pm_rd=1 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=pmem.R4@00000004=0E110041 io=- input_left=0
+    tick=000009 ip=00000004 pc=00000008 ir=0E110041 mpc=02->03 word=0000008800680000 op=ori r1, r1, 0x0041
+      sig=alu_a=1,alu_b=3,pc_we=1,ir_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=00000008/C0/Z0 rf=- mem=- io=- input_left=0
+    tick=000010 ip=00000004 pc=00000008 ir=0E110041 mpc=03->2B word=0000000000000200 op=ori r1, r1, 0x0041
+      sig=next_mode=2 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000011 ip=00000004 pc=00000008 ir=0E110041 mpc=2B->2C word=000000001D000000 op=ori r1, r1, 0x0041
+      sig=read_a=1,read_b=3,ab_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000012 ip=00000004 pc=00000008 ir=0E110041 mpc=2C->05 word=0000000060428105 op=ori r1, r1, 0x0041
+      sig=next_addr=5,next_mode=1,alu_op=10,alu_b=2,r_we=1,flags_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=00000041/C0/Z0 rf=- mem=- io=- input_left=0
+    tick=000013 ip=00000004 pc=00000008 ir=0E110041 mpc=05->00 word=0000400100000300 op=ori r1, r1, 0x0041
+      sig=next_mode=3,rf_we=1,retire=1 cond=- retire=1 instructions=2 stop=- fault=- src="main.asm:4"
+      PMAR=00000004 PMDR=0E110041 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=r1=00000041 mem=- io=- input_left=0
+    tick=000014 ip=00000008 pc=00000008 ir=0E110041 mpc=00->01 word=0000002000000000 op=<fetch>
+      sig=paddr_we=1 cond=- retire=0 instructions=2 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=0E110041 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000015 ip=00000008 pc=00000008 ir=0E110041 mpc=01->02 word=0000004000000000 op=<fetch>
+      sig=pm_rd=1 cond=- retire=0 instructions=2 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=22100001 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=pmem.R4@00000008=22100001 io=- input_left=0
+    tick=000016 ip=00000008 pc=0000000C ir=22100001 mpc=02->03 word=0000008800680000 op=out r1, 1
+      sig=alu_a=1,alu_b=3,pc_we=1,ir_we=1 cond=- retire=0 instructions=2 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=22100001 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=0000000C/C0/Z0 rf=- mem=- io=- input_left=0
+    tick=000017 ip=00000008 pc=0000000C ir=22100001 mpc=03->5A word=0000000000000200 op=out r1, 1
+      sig=next_mode=2 cond=- retire=0 instructions=2 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=22100001 A=00000000 B=00000000 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000018 ip=00000008 pc=0000000C ir=22100001 mpc=5A->5B word=0000000013000000 op=out r1, 1
+      sig=read_a=3,ab_we=1 cond=- retire=0 instructions=2 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=22100001 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000019 ip=00000008 pc=0000000C ir=22100001 mpc=5B->00 word=0000600000000300 op=out r1, 1
+      sig=next_mode=3,io_wr=1,retire=1 cond=- retire=1 instructions=3 stop=- fault=- src="main.asm:5"
+      PMAR=00000008 PMDR=22100001 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=OUT1=41 input_left=0
+    tick=000020 ip=0000000C pc=0000000C ir=22100001 mpc=00->01 word=0000002000000000 op=<fetch>
+      sig=paddr_we=1 cond=- retire=0 instructions=3 stop=- fault=- src="main.asm:6"
+      PMAR=0000000C PMDR=22100001 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000021 ip=0000000C pc=0000000C ir=22100001 mpc=01->02 word=0000004000000000 op=<fetch>
+      sig=pm_rd=1 cond=- retire=0 instructions=3 stop=- fault=- src="main.asm:6"
+      PMAR=0000000C PMDR=23000000 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=pmem.R4@0000000C=23000000 io=- input_left=0
+    tick=000022 ip=0000000C pc=00000010 ir=23000000 mpc=02->03 word=0000008800680000 op=halt
+      sig=alu_a=1,alu_b=3,pc_we=1,ir_we=1 cond=- retire=0 instructions=3 stop=- fault=- src="main.asm:6"
+      PMAR=0000000C PMDR=23000000 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=00000010/C0/Z0 rf=- mem=- io=- input_left=0
+    tick=000023 ip=0000000C pc=00000010 ir=23000000 mpc=03->10 word=0000000000000200 op=halt
+      sig=next_mode=2 cond=- retire=0 instructions=3 stop=- fault=- src="main.asm:6"
+      PMAR=0000000C PMDR=23000000 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000024 ip=0000000C pc=00000010 ir=23000000 mpc=10->10 word=0000C00000000500 op=halt
+      sig=next_mode=5,retire=1,stop=1 cond=- retire=1 instructions=4 stop=halt fault=- src="main.asm:6"
+      PMAR=0000000C PMDR=23000000 A=00000000 B=00000041 R=00000041 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      r0=00000000 r1=00000041 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00010000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0

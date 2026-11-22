@@ -1,0 +1,293 @@
+name: asm_macros_layout
+mode: assembly_object
+filename: macros_layout.asm
+sources:
+  macros_layout.asm: |
+    .equ ENABLED, 1
+    .macro emit value
+    %%again:
+        li r5, \value
+        out r5, 1
+        beq r0, r0, %%end
+    %%end:
+    .endm
+
+    .text
+    .global _start
+    _start:
+    .if ENABLED
+        emit 'A'
+    .else
+        emit 'X'
+    .endif
+    .if 0
+        emit 'Y'
+    .else
+    .if ENABLED
+        emit 'B'
+    .else
+        emit 'Z'
+    .endif
+    .endif
+        halt
+
+    .data
+    .byte 'Z', -1
+    .org 0x10
+    message:
+    .asciz "A;B,\"\\\n"
+    .align 4
+    pointer:
+    .word message + 1, _start
+
+    .bss
+    .org 4
+    .align 8
+    scratch:
+    .space 8
+expected:
+  source: macros_layout.asm
+  sections:
+    .text:
+      size: 36
+      alignment: 4
+      hex: 00 00 50 0f 41 00 55 0e 01 00 50 22 00 00 00 19 00 00 50 0f 42 00 55 0e 01 00 50 22 00 00 00 19 00 00 00 23
+    .data:
+      size: 32
+      alignment: 4
+      hex: 5a ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 41 3b 42 2c 22 5c 0a 00 00 00 00 00 00 00 00 00
+    .bss:
+      size: 16
+      alignment: 8
+      hex: ''
+  symbols:
+    _start:
+      section: .text
+      offset: 0
+      binding: global
+    __macro_1_again:
+      section: .text
+      offset: 0
+      binding: local
+    __macro_1_end:
+      section: .text
+      offset: 16
+      binding: local
+    __macro_2_again:
+      section: .text
+      offset: 16
+      binding: local
+    __macro_2_end:
+      section: .text
+      offset: 32
+      binding: local
+    message:
+      section: .data
+      offset: 16
+      binding: local
+    pointer:
+      section: .data
+      offset: 24
+      binding: local
+    scratch:
+      section: .bss
+      offset: 8
+      binding: local
+  relocations:
+  - section: .text
+    offset: 12
+    kind: PCREL16
+    symbol: __macro_1_end
+    addend: 0
+    space: pmem
+  - section: .text
+    offset: 28
+    kind: PCREL16
+    symbol: __macro_2_end
+    addend: 0
+    space: pmem
+  - section: .data
+    offset: 24
+    kind: ABS32
+    symbol: message
+    addend: 1
+    space: dmem
+  - section: .data
+    offset: 28
+    kind: ABS32
+    symbol: _start
+    addend: 0
+    space: pmem
+  source_map:
+  - section: .text
+    offset: 0
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:14
+  - section: .text
+    offset: 4
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:14
+  - section: .text
+    offset: 8
+    file: macros_layout.asm
+    line: 5
+    expansion:
+    - emit@macros_layout.asm:14
+  - section: .text
+    offset: 12
+    file: macros_layout.asm
+    line: 6
+    expansion:
+    - emit@macros_layout.asm:14
+  - section: .text
+    offset: 16
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:22
+  - section: .text
+    offset: 20
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:22
+  - section: .text
+    offset: 24
+    file: macros_layout.asm
+    line: 5
+    expansion:
+    - emit@macros_layout.asm:22
+  - section: .text
+    offset: 28
+    file: macros_layout.asm
+    line: 6
+    expansion:
+    - emit@macros_layout.asm:22
+  - section: .text
+    offset: 32
+    file: macros_layout.asm
+    line: 27
+    expansion: []
+  expanded:
+  - text: .text
+    file: macros_layout.asm
+    line: 10
+    expansion: []
+  - text: .global _start
+    file: macros_layout.asm
+    line: 11
+    expansion: []
+  - text: '_start:'
+    file: macros_layout.asm
+    line: 12
+    expansion: []
+  - text: '__macro_1_again:'
+    file: macros_layout.asm
+    line: 3
+    expansion:
+    - emit@macros_layout.asm:14
+  - text: li r5, 'A'
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:14
+  - text: out r5, 1
+    file: macros_layout.asm
+    line: 5
+    expansion:
+    - emit@macros_layout.asm:14
+  - text: beq r0, r0, __macro_1_end
+    file: macros_layout.asm
+    line: 6
+    expansion:
+    - emit@macros_layout.asm:14
+  - text: '__macro_1_end:'
+    file: macros_layout.asm
+    line: 7
+    expansion:
+    - emit@macros_layout.asm:14
+  - text: '__macro_2_again:'
+    file: macros_layout.asm
+    line: 3
+    expansion:
+    - emit@macros_layout.asm:22
+  - text: li r5, 'B'
+    file: macros_layout.asm
+    line: 4
+    expansion:
+    - emit@macros_layout.asm:22
+  - text: out r5, 1
+    file: macros_layout.asm
+    line: 5
+    expansion:
+    - emit@macros_layout.asm:22
+  - text: beq r0, r0, __macro_2_end
+    file: macros_layout.asm
+    line: 6
+    expansion:
+    - emit@macros_layout.asm:22
+  - text: '__macro_2_end:'
+    file: macros_layout.asm
+    line: 7
+    expansion:
+    - emit@macros_layout.asm:22
+  - text: halt
+    file: macros_layout.asm
+    line: 27
+    expansion: []
+  - text: .data
+    file: macros_layout.asm
+    line: 29
+    expansion: []
+  - text: .byte 'Z', -1
+    file: macros_layout.asm
+    line: 30
+    expansion: []
+  - text: .org 0x10
+    file: macros_layout.asm
+    line: 31
+    expansion: []
+  - text: 'message:'
+    file: macros_layout.asm
+    line: 32
+    expansion: []
+  - text: .asciz "A;B,\"\\\n"
+    file: macros_layout.asm
+    line: 33
+    expansion: []
+  - text: .align 4
+    file: macros_layout.asm
+    line: 34
+    expansion: []
+  - text: 'pointer:'
+    file: macros_layout.asm
+    line: 35
+    expansion: []
+  - text: .word message + 1, _start
+    file: macros_layout.asm
+    line: 36
+    expansion: []
+  - text: .bss
+    file: macros_layout.asm
+    line: 38
+    expansion: []
+  - text: .org 4
+    file: macros_layout.asm
+    line: 39
+    expansion: []
+  - text: .align 8
+    file: macros_layout.asm
+    line: 40
+    expansion: []
+  - text: 'scratch:'
+    file: macros_layout.asm
+    line: 41
+    expansion: []
+  - text: .space 8
+    file: macros_layout.asm
+    line: 42
+    expansion: []
