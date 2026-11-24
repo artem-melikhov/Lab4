@@ -26,7 +26,7 @@
         <mxCell id="n-name_sim_frame" value="03   ВНЕШНИЙ НАБЛЮДАТЕЛЬ" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=21;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="1605" y="1094" width="323.96875" height="27" as="geometry" />
         </mxCell>
-        <mxCell id="n-ir" value="IR [31:0]&lt;br&gt;opcode / reserved bits" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e3efec;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=20;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="n-ir" value="IR [31:0]" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e3efec;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=20;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="120" y="275" width="300" height="80" as="geometry" />
         </mxCell>
         <mxCell id="n-lut" value="OPCODE LUT&lt;br&gt;256 × 8 бит" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e9f5f0;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=20;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
@@ -41,7 +41,7 @@
         <mxCell id="n-inc" value="mPC + 1&lt;br&gt;по модулю 256" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d2e6e0;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=20;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="575" y="455" width="230" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="n-rom" value="CONTROL ROM&lt;br&gt;256 × 64 бит&lt;br&gt;комбинационное чтение" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e9f5f0;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=19;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="n-rom" value="CONTROL ROM&lt;br&gt;256 × 64 бит" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e9f5f0;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=19;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="940" y="455" width="320" height="110" as="geometry" />
         </mxCell>
         <mxCell id="n-name_mpc_inc" value="mPC[7:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
@@ -68,8 +68,8 @@
         <mxCell id="n-name_rom_next_addr" value="next_addr[7:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="1057" y="653" width="132.0" height="27" as="geometry" />
         </mxCell>
-        <mxCell id="n-name_mpc_hold" value="HOLD: mPC" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1220" y="846" width="115.0" height="27" as="geometry" />
+        <mxCell id="n-name_mpc_hold" value="mPC" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="846" width="51.0" height="27" as="geometry" />
         </mxCell>
         <mxCell id="n-name_mux_mpc" value="следующий mPC[7:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="120" y="1135" width="198.0" height="27" as="geometry" />
