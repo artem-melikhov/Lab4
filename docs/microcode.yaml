@@ -8,12 +8,13 @@ rom:
   name: FETCH_READ
   signals:
     pm_rd: 1
+    alu_a: PC
+    alu_b: FOUR
+    r_we: 1
 - addr: 2
   name: FETCH_IR
   signals:
     ir_we: 1
-    alu_a: PC
-    alu_b: FOUR
     pc_we: 1
 - addr: 3
   name: DISPATCH
@@ -48,14 +49,14 @@ rom:
   name: BRANCH_TAKEN
   signals:
     pc_we: 1
-    pc_sel: R
+    pc_check: 1
     retire: 1
     next_mode: FETCH
 - addr: 9
   name: JUMP_COMMIT
   signals:
     pc_we: 1
-    pc_sel: R
+    pc_check: 1
     rf_we: 1
     wb_sel: PC
     retire: 1
@@ -296,7 +297,7 @@ rom:
 - addr: 45
   name: LUI
   signals:
-    alu_op: PASS_B
+    alu_op: ADD
     alu_a: ZERO
     alu_b: HI16
     r_we: 1
@@ -455,14 +456,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 92
 - addr: 69
   name: BEQ_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: EQ
-    next_mode: COND
+    next_mode: IF_Z
     next_addr: 8
 - addr: 70
   name: BEQ_NOT_TAKEN
@@ -475,14 +477,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 93
 - addr: 72
   name: BNE_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: NE
-    next_mode: COND
+    next_mode: IF_NZ
     next_addr: 8
 - addr: 73
   name: BNE_NOT_TAKEN
@@ -495,14 +498,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 94
 - addr: 75
   name: BLT_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: LT
-    next_mode: COND
+    next_mode: IF_NZ
     next_addr: 8
 - addr: 76
   name: BLT_NOT_TAKEN
@@ -515,14 +519,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 95
 - addr: 78
   name: BLTU_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: LTU
-    next_mode: COND
+    next_mode: IF_NZ
     next_addr: 8
 - addr: 79
   name: BLTU_NOT_TAKEN
@@ -535,14 +540,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 96
 - addr: 81
   name: BGE_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: GE
-    next_mode: COND
+    next_mode: IF_Z
     next_addr: 8
 - addr: 82
   name: BGE_NOT_TAKEN
@@ -555,14 +561,15 @@ rom:
     read_a: reg1
     read_b: reg2
     ab_we: 1
+    next_mode: JUMP
+    next_addr: 97
 - addr: 84
   name: BGEU_TARGET
   signals:
     alu_a: PC
     alu_b: SIMM16
     r_we: 1
-    cond: GEU
-    next_mode: COND
+    next_mode: IF_Z
     next_addr: 8
 - addr: 85
   name: BGEU_NOT_TAKEN
@@ -608,3 +615,45 @@ rom:
     io_wr: 1
     retire: 1
     next_mode: FETCH
+- addr: 92
+  name: BEQ_COMPARE
+  signals:
+    alu_op: SUB
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 69
+- addr: 93
+  name: BNE_COMPARE
+  signals:
+    alu_op: SUB
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 72
+- addr: 94
+  name: BLT_COMPARE
+  signals:
+    alu_op: SLT
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 75
+- addr: 95
+  name: BLTU_COMPARE
+  signals:
+    alu_op: SLTU
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 78
+- addr: 96
+  name: BGE_COMPARE
+  signals:
+    alu_op: SLT
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 81
+- addr: 97
+  name: BGEU_COMPARE
+  signals:
+    alu_op: SLTU
+    flags_we: Z
+    next_mode: JUMP
+    next_addr: 84

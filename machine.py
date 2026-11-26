@@ -5,14 +5,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TextIO
 
-from datapath import (
-    DataPath,
-    DataPathEvent,
-    DatapathRegisters,
-    MachineFault,
-    StopReason,
-    compare,
-)
+from datapath import DataPath, DataPathEvent, DatapathRegisters, MachineFault, StopReason
 from image import ProgramImage
 from isa import decode, disassemble, register_name
 from microcode import ControlStore, default_store
@@ -162,8 +155,8 @@ class Machine:
             return (self.control_store.lut[old.ir >> 24], None)
         if mode == 3:
             return (0, None)
-        if mode == 4:
-            predicate = compare(signals["cond"], old.a, old.b)
+        if mode in {6, 7}:
+            predicate = bool(old.z) == (mode == 6)
             if predicate:
                 return signals["next_addr"], True
             return ((self.mpc + 1) & 0xFF, False)

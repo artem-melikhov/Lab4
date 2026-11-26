@@ -104,27 +104,27 @@ dispatch:
   25:
     name: beq
     entry: 68
-    ticks: 7
+    ticks: 8
   26:
     name: bne
     entry: 71
-    ticks: 7
+    ticks: 8
   27:
     name: blt
     entry: 74
-    ticks: 7
+    ticks: 8
   28:
     name: bltu
     entry: 77
-    ticks: 7
+    ticks: 8
   29:
     name: bge
     entry: 80
-    ticks: 7
+    ticks: 8
   30:
     name: bgeu
     entry: 83
-    ticks: 7
+    ticks: 8
   31:
     name: jal
     entry: 86

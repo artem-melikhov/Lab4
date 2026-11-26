@@ -74,23 +74,11 @@
         <mxCell id="n-name_mux_mpc" value="следующий mPC[7:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="120" y="1135" width="198.0" height="27" as="geometry" />
         </mxCell>
-        <mxCell id="n-compare" value="COMPARE A/B - блок из DataPath&lt;br&gt;EQ / NE / LT / LTU / GE / GEU" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d2e6e0;strokeColor=#263b3a;strokeWidth=2;align=center;verticalAlign=middle;spacing=7;fontFamily=Arial;fontSize=19;fontColor=#263b3a;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="1630" y="715" width="345" height="90" as="geometry" />
+        <mxCell id="n-z_port" value="" style="ellipse;html=1;fillColor=none;strokeColor=none;opacity=0;perimeter=0;" vertex="1" parent="1">
+          <mxGeometry x="1509.5" y="968.5" width="1" height="1" as="geometry" />
         </mxCell>
-        <mxCell id="n-a_input" value="A[31:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1773.5" y="590" width="53.0" height="35" as="geometry" />
-        </mxCell>
-        <mxCell id="n-b_input" value="B[31:0]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1873.5" y="590" width="53.0" height="35" as="geometry" />
-        </mxCell>
-        <mxCell id="n-name_ab_from_datapath" value="ВХОДЫ ИЗ DATAPATH" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=18;fontFamily=Arial;fontColor=#263b3a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1630" y="554" width="203.921875" height="27" as="geometry" />
-        </mxCell>
-        <mxCell id="n-name_rom_cond" value="cond" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#65528a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1445" y="656" width="51.0" height="27" as="geometry" />
-        </mxCell>
-        <mxCell id="n-name_pred_next" value="predicate[1]" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#65528a;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="1410" y="975" width="109.0" height="27" as="geometry" />
+        <mxCell id="n-name_z_next" value="Z[1] из DataPath" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#65528a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1372" y="975" width="152.0" height="27" as="geometry" />
         </mxCell>
         <mxCell id="n-name_rom_mode" value="next_mode" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=19;fontFamily=Arial;fontColor=#65528a;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="1210" y="770" width="105.0" height="27" as="geometry" />
@@ -233,27 +221,8 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e-a_compare" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#263b3a;strokeWidth=4;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#263b3a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4927536231884058;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-a_input" target="n-compare">
+        <mxCell id="e-z_next" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#65528a;strokeWidth=2;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#65528a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;entryX=0.966;entryY=0.6599999999999999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="n-z_port" target="n-next_mux">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-b_compare" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#263b3a;strokeWidth=4;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#263b3a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.782608695652174;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-b_input" target="n-compare">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e-rom_cond" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#65528a;strokeWidth=2;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#65528a;labelBackgroundColor=#ffffff;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.18;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-rom" target="n-compare">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1244" y="680" />
-              <mxPoint x="1692" y="680" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e-pred_next" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#65528a;strokeWidth=2;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#65528a;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.966;entryY=0.6599999999999999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="n-compare" target="n-next_mux">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1480" y="760" />
-              <mxPoint x="1480" y="969" />
-            </Array>
-          </mxGeometry>
         </mxCell>
         <mxCell id="e-rom_mode" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#65528a;strokeWidth=2;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=8;fontFamily=Arial;fontSize=19;fontColor=#65528a;labelBackgroundColor=#ffffff;exitX=0.78;exitY=1;exitDx=0;exitDy=0;entryX=0.927;entryY=0.27;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="n-rom" target="n-next_mux">
           <mxGeometry relative="1" as="geometry">

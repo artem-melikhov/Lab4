@@ -37,7 +37,6 @@ class AluOp(IntEnum):
     SAR = 14
     SLT = 15
     SLTU = 16
-    PASS_B = 17
 
 
 @dataclass(frozen=True)
@@ -88,29 +87,10 @@ def alu(operation: AluOp, a: int, b: int, carry: int = 0) -> AluResult:
         value = int(signed(a) < signed(b))
     elif operation == AluOp.SLTU:
         value = int(a < b)
-    elif operation == AluOp.PASS_B:
-        value = b
     else:
         raise MachineFault("недопустимый микрокод")
     value = u32(value)
     return AluResult(value, result_carry, int(value == 0))
-
-
-def compare(condition: int, a: int, b: int) -> bool:
-    a, b = u32(a), u32(b)
-    if condition == 0:
-        return a == b
-    if condition == 1:
-        return a != b
-    if condition == 2:
-        return signed(a) < signed(b)
-    if condition == 3:
-        return a < b
-    if condition == 4:
-        return signed(a) >= signed(b)
-    if condition == 5:
-        return a >= b
-    raise MachineFault("недопустимый микрокод")
 
 
 class RegisterFile:
@@ -305,14 +285,7 @@ class DataPath:
             new.b = self.registers.read(_select(signals.get("read_b", 0), indices))
 
         result = None
-        pc_from_r = signals.get("pc_sel", 0)
-        active_alu = (
-            signals.get("r_we")
-            or signals.get("flags_we")
-            or signals.get("daddr_we")
-            or (signals.get("pc_we") and not pc_from_r)
-        )
-        if active_alu:
+        if signals.get("r_we") or signals.get("flags_we") or signals.get("daddr_we"):
             left = _select(signals.get("alu_a", 0), (old.a, old.pc, 0))
             right = _select(
                 signals.get("alu_b", 0),
@@ -337,17 +310,12 @@ class DataPath:
                 new.dmar = result.value
 
         if signals.get("pc_we"):
-            if pc_from_r == 1:
-                new.pc = old.r
+            if signals.get("pc_check"):
                 try:
-                    self.pmem.check(new.pc, 4)
+                    self.pmem.check(old.r, 4)
                 except MachineFault as error:
                     raise MachineFault("недопустимый адрес перехода") from error
-            elif pc_from_r == 0:
-                if result is not None:
-                    new.pc = result.value
-            else:
-                raise MachineFault("недопустимый микрокод")
+            new.pc = old.r
 
         if signals.get("paddr_we"):
             new.pmar = u32(old.pc)

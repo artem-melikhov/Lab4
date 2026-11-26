@@ -13,17 +13,21 @@ WORD_BITS = 64
 ROM_SIZE = 256
 TRAP_ADDR = 0x0B
 USED_BITS = 49
+RESERVED_MASK = 0b111 << 11
 FIELDS: dict[str, ControlField] = {
     "next_addr": {"lsb": 0, "width": 8},
     "next_mode": {
         "lsb": 8,
         "width": 3,
-        "values": {"SEQ": 0, "JUMP": 1, "DISPATCH": 2, "FETCH": 3, "COND": 4, "HOLD": 5},
-    },
-    "cond": {
-        "lsb": 11,
-        "width": 3,
-        "values": {"EQ": 0, "NE": 1, "LT": 2, "LTU": 3, "GE": 4, "GEU": 5},
+        "values": {
+            "SEQ": 0,
+            "JUMP": 1,
+            "DISPATCH": 2,
+            "FETCH": 3,
+            "HOLD": 5,
+            "IF_Z": 6,
+            "IF_NZ": 7,
+        },
     },
     "alu_op": {
         "lsb": 14,
@@ -46,7 +50,6 @@ FIELDS: dict[str, ControlField] = {
             "SAR": 14,
             "SLT": 15,
             "SLTU": 16,
-            "PASS_B": 17,
         },
     },
     "alu_a": {"lsb": 19, "width": 2, "values": {"A": 0, "PC": 1, "ZERO": 2}},
@@ -63,7 +66,7 @@ FIELDS: dict[str, ControlField] = {
     "rf_we": {"lsb": 32, "width": 1},
     "wb_sel": {"lsb": 33, "width": 2, "values": {"R": 0, "DMDR": 1, "PC": 2, "IODR": 3}},
     "pc_we": {"lsb": 35, "width": 1},
-    "pc_sel": {"lsb": 36, "width": 1, "values": {"ALU": 0, "R": 1}},
+    "pc_check": {"lsb": 36, "width": 1},
     "paddr_we": {"lsb": 37, "width": 1},
     "pm_rd": {"lsb": 38, "width": 1},
     "ir_we": {"lsb": 39, "width": 1},
@@ -102,7 +105,7 @@ class ControlStore:
         return int.from_bytes(word, "little")
 
     def decode(self, word: int) -> dict[str, int]:
-        if not 0 <= word < (1 << USED_BITS):
+        if not 0 <= word < (1 << USED_BITS) or word & RESERVED_MASK:
             raise ValueError("ненулевые резервные биты микрокоманды")
         signals = {}
         for name, field in FIELDS.items():
