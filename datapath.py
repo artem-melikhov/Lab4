@@ -1,8 +1,9 @@
 from dataclasses import dataclass, replace
-from enum import IntEnum, StrEnum
+from enum import StrEnum
 
 from image import ProgramImage
 from isa import signed, u32
+from microcode import AluA, AluB, AluOp, MicroInstruction, ReadA, ReadB, Signal, Writeback, select
 
 
 class StopReason(StrEnum):
@@ -17,26 +18,6 @@ class MachineFault(Exception):
         super().__init__(detail)
         self.detail = detail
         self.stop_reason = stop_reason
-
-
-class AluOp(IntEnum):
-    ADD = 0
-    ADC = 1
-    SUB = 2
-    SBC = 3
-    MUL = 4
-    DIV = 5
-    DIVU = 6
-    REM = 7
-    REMU = 8
-    AND = 9
-    OR = 10
-    XOR = 11
-    SHL = 12
-    SHR = 13
-    SAR = 14
-    SLT = 15
-    SLTU = 16
 
 
 @dataclass(frozen=True)
@@ -182,17 +163,9 @@ class StreamPorts:
 @dataclass
 class DatapathRegisters:
     pc: int = 0
-    pmar: int = 0
-    pmdr: int = 0
     ir: int = 0
-    a: int = 0
-    b: int = 0
-    r: int = 0
     c: int = 0
     z: int = 0
-    dmar: int = 0
-    dmdr: int = 0
-    iodr: int = 0
 
 
 @dataclass(frozen=True)
@@ -217,12 +190,6 @@ class DataPathEvent:
     register_write: tuple[int, int] | None
     memory: tuple[MemoryAccess, ...]
     io: PortAccess | None
-
-
-def _select(index: int, choices: tuple[int, ...]) -> int:
-    if not 0 <= index < len(choices):
-        raise MachineFault("недопустимый микрокод")
-    return choices[index]
 
 
 class DataPath:
@@ -251,113 +218,88 @@ class DataPath:
         self.state = DatapathRegisters(pc=image.entry)
         self.ports = StreamPorts(input_bytes)
 
-    @staticmethod
-    def _check_signals(signals: dict[str, int]) -> None:
-        pairs = (
-            ("dm_rd", "dm_wr"),
-            ("io_rd", "io_wr"),
-            ("paddr_we", "pm_rd"),
-            ("pm_rd", "ir_we"),
-            ("daddr_we", "dm_rd"),
-            ("daddr_we", "dm_wr"),
-            ("rf_we", "dm_rd"),
-            ("rf_we", "io_rd"),
-            ("rf_we", "r_we"),
-        )
-        if any(signals.get(a) and signals.get(b) for a, b in pairs):
-            raise MachineFault("недопустимый микрокод")
-        flags = signals.get("flags_we", 0)
-        if flags not in {0, 1, 3}:
-            raise MachineFault("недопустимый микрокод")
+    def signal_read(self, source: ReadA | ReadB) -> int:
+        ir = self.state.ir
+        index = (ir >> 20, ir >> 16, ir >> 12)[source.value] & 15
+        return self.registers.read(index)
 
-    def apply(self, signals: dict[str, int]) -> DataPathEvent:
-        """Исполнение одного такта по управляющим сигналам"""
+    def signal_alu(
+        self, select_a: AluA, select_b: AluB, op: AluOp, rf1: int, rf2: int
+    ) -> AluResult:
+        state = self.state
+        imm = state.ir & 0xFFFF
+        left = (rf1, state.pc)[select_a.value]
+        right = (rf2, signed(imm, 16), imm, 4, imm << 16)[select_b.value]
+        return alu(op, left, right, state.c)
 
-        self._check_signals(signals)
+    def signal_latch_pc(
+        self, new: DatapathRegisters, value: int, signals: MicroInstruction
+    ) -> None:
+        # PC + 4 может указывать за последнее слово до следующей выборки.
+        sequential = AluA.PC in signals and AluB.FOUR in signals and AluOp.ADD in signals
+        if not sequential:
+            try:
+                self.pmem.check(value, 4)
+            except MachineFault as error:
+                raise MachineFault("недопустимый адрес перехода") from error
+        new.pc = value
+
+    def apply(self, signals: MicroInstruction) -> DataPathEvent:
+        """Линии действуют в одном такте. Источники читаются до записи."""
         old = self.state
         new = replace(old)
-
-        reg1, reg2, reg3 = (old.ir >> 20) & 15, (old.ir >> 16) & 15, (old.ir >> 12) & 15
-
-        if signals.get("ab_we"):
-            indices = (reg1, reg2, reg3, 0)
-            new.a = self.registers.read(_select(signals.get("read_a", 0), indices))
-            new.b = self.registers.read(_select(signals.get("read_b", 0), indices))
-
+        rf1 = self.signal_read(select(signals, ReadA)) if AluA.RF1 in signals else 0
+        read_b = AluB.RF2 in signals or Signal.DM_WR in signals or Signal.IO_WR in signals
+        rf2 = self.signal_read(select(signals, ReadB)) if read_b else 0
         result = None
-        if signals.get("r_we") or signals.get("flags_we") or signals.get("daddr_we"):
-            left = _select(signals.get("alu_a", 0), (old.a, old.pc, 0))
-            right = _select(
-                signals.get("alu_b", 0),
-                (old.b, signed(old.ir, 16), old.ir & 0xFFFF, 4, (old.ir & 0xFFFF) << 16, 0),
-            )
-
-            try:
-                operation = AluOp(signals.get("alu_op", 0))
-            except ValueError as error:
-                raise MachineFault("недопустимый микрокод") from error
-
-            result = alu(operation, left, right, old.c)
-
-            if signals.get("r_we"):
-                new.r = result.value
-            flags = signals.get("flags_we", 0)
-            if flags & 1:
+        value = 0
+        op = next((line for line in signals if isinstance(line, AluOp)), None)
+        if op is not None:
+            result = self.signal_alu(select(signals, AluA), select(signals, AluB), op, rf1, rf2)
+            value = result.value
+            if Signal.Z_WE in signals:
                 new.z = result.zero
-            if flags & 2:
+            if Signal.C_WE in signals:
                 new.c = result.carry
-            if signals.get("daddr_we"):
-                new.dmar = result.value
-
-        if signals.get("pc_we"):
-            if signals.get("pc_check"):
-                try:
-                    self.pmem.check(old.r, 4)
-                except MachineFault as error:
-                    raise MachineFault("недопустимый адрес перехода") from error
-            new.pc = old.r
-
-        if signals.get("paddr_we"):
-            new.pmar = u32(old.pc)
-        if signals.get("ir_we"):
-            new.ir = u32(old.pmdr)
+            if Signal.PC_WE in signals:
+                self.signal_latch_pc(new, value, signals)
 
         memory = []
+        if Signal.PM_RD in signals:
+            instruction = self.pmem.read(old.pc)
+            memory.append(MemoryAccess("pmem", old.pc, 4, False, instruction))
+            if Signal.IR_WE in signals:
+                new.ir = instruction
 
-        if signals.get("pm_rd"):
-            new.pmdr = self.pmem.read(old.pmar)
-            memory.append(MemoryAccess("pmem", old.pmar, 4, False, new.pmdr))
-
-        width = 1 if signals.get("byte") else 4
-
-        if signals.get("dm_rd"):
-            new.dmdr = self.dmem.read(old.dmar, width)
-            memory.append(MemoryAccess("dmem", old.dmar, width, False, new.dmdr))
-        if signals.get("dm_wr"):
-            self.dmem.check(old.dmar, width)
-            memory.append(
-                MemoryAccess("dmem", old.dmar, width, True, old.b & ((1 << (8 * width)) - 1))
-            )
+        width = 1 if Signal.BYTE in signals else 4
+        data = 0
+        if Signal.DM_RD in signals:
+            data = self.dmem.read(value, width)
+            memory.append(MemoryAccess("dmem", value, width, False, data))
+        if Signal.DM_WR in signals:
+            self.dmem.check(value, width)
+            memory.append(MemoryAccess("dmem", value, width, True, rf2 & ((1 << (8 * width)) - 1)))
 
         io = None
         port = old.ir & 0xFFFF
-        if signals.get("io_rd"):
-            new.iodr = self.ports.peek(port)
-            io = PortAccess(port, False, new.iodr)
-        if signals.get("io_wr"):
+        if Signal.IO_RD in signals:
+            io = PortAccess(port, False, self.ports.peek(port))
+        if Signal.IO_WR in signals:
             if port != 1:
                 raise MachineFault("недопустимый порт")
-            io = PortAccess(port, True, old.b & 0xFF)
+            io = PortAccess(port, True, rf2 & 0xFF)
 
         register_write = None
-        if signals.get("rf_we"):
-            value = _select(signals.get("wb_sel", 0), (old.r, old.dmdr, old.pc, old.iodr))
-            if reg1:
-                register_write = (reg1, u32(value))
+        destination = (old.ir >> 20) & 15
+        if Signal.RF_WE in signals and destination:
+            writeback = (value, data, old.pc, io.value if io else 0)[
+                select(signals, Writeback).value
+            ]
+            register_write = (destination, u32(writeback))
 
-        # Применяем подготовленные изменения
-        if signals.get("dm_wr"):
-            self.dmem.write(old.dmar, old.b, width)
+        # Фиксируем изменения после проверки всех входов.
+        if Signal.DM_WR in signals:
+            self.dmem.write(value, rf2, width)
         if io is not None:
             if io.write:
                 self.ports.write(io.port, io.value)
@@ -365,7 +307,5 @@ class DataPath:
                 self.ports.read(io.port)
         if register_write is not None:
             self.registers.write(*register_write)
-
         self.state = new
-
         return DataPathEvent(result, register_write, tuple(memory), io)

@@ -7,7 +7,6 @@ check:
 	$(PYTHON) -m ruff check .
 	$(PYTHON) -m mypy --strict .
 	$(PYTHON) tools/format_asm.py --check examples
-	$(PYTHON) tools/build_microcode.py
 	$(PYTHON) -m tools.golden
 	$(PYTHON) -m pytest
 

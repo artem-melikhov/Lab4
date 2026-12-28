@@ -8,7 +8,18 @@ from typing import TextIO
 from datapath import DataPath, DataPathEvent, DatapathRegisters, MachineFault, StopReason
 from image import ProgramImage
 from isa import decode, disassemble, register_name
-from microcode import ControlStore, default_store
+from microcode import (
+    MICROPROGRAM,
+    OPCODE_LUT,
+    ROM_SIZE,
+    MicroInstruction,
+    MpcSel,
+    NextAddr,
+    Signal,
+    select,
+    signal_name,
+    validate,
+)
 
 
 @dataclass(frozen=True)
@@ -17,8 +28,7 @@ class TickRecord:
     address: int
     mpc_before: int
     mpc_after: int
-    word: int | None
-    signals: dict[str, int]
+    signals: MicroInstruction
     before: DatapathRegisters
     after: DatapathRegisters
     registers: tuple[int, ...]
@@ -34,7 +44,7 @@ class TickRecord:
     def render(self) -> str:
         state = self.after
 
-        if self.mpc_before in {0, 1}:
+        if self.mpc_before == 0:
             mnemonic = "<fetch>"
         else:
             try:
@@ -42,8 +52,7 @@ class TickRecord:
             except ValueError:
                 mnemonic = "<invalid>"
 
-        word = f"{self.word:016X}" if self.word is not None else "-"
-        signals = ",".join(f"{name}={value}" for name, value in self.signals.items() if value)
+        signals = ",".join(signal_name(s) for s in self.signals) or "-"
         registers = " ".join(
             f"{register_name(index)}={value:08X}" for index, value in enumerate(self.registers)
         )
@@ -76,26 +85,21 @@ class TickRecord:
 
         header = (
             f"tick={self.tick:06d} ip={self.address:08X} pc={state.pc:08X} ir={state.ir:08X} "
-            f"mpc={self.mpc_before:02X}->{self.mpc_after:02X} word={word} op={mnemonic}"
+            f"mpc={self.mpc_before:02X}->{self.mpc_after:02X} op={mnemonic}"
         )
 
         control = (
-            f"  sig={signals or '-'} cond={condition} retire={int(self.retired)} "
+            f"  sig={signals} cond={condition} retire={int(self.retired)} "
             f"instructions={self.instructions} stop={self.stop_reason or '-'} "
             f"fault={self.fault_detail or '-'} src={source}"
         )
 
-        internal_registers = (
-            f"  PMAR={state.pmar:08X} PMDR={state.pmdr:08X} A={state.a:08X} B={state.b:08X} "
-            f"R={state.r:08X} C={self.before.c}->{state.c} "
-            f"Z={self.before.z}->{state.z} DMAR={state.dmar:08X} DMDR={state.dmdr:08X} "
-            f"IODR={state.iodr:02X}"
-        )
+        flags = f"  C={self.before.c}->{state.c} Z={self.before.z}->{state.z}"
 
         register_file = f"  {registers}"
         events = f"  alu={result} rf={write} mem={memory} io={io} input_left={self.input_remaining}"
 
-        lines = [header, control, internal_registers, register_file, events]
+        lines = [header, control, flags, register_file, events]
 
         return "\n".join(lines) + "\n"
 
@@ -124,11 +128,15 @@ class Machine:
         input_bytes: bytes = b"",
         pmem_size: int = 65536,
         dmem_size: int = 65536,
-        control_store: ControlStore | None = None,
+        microprogram: list[MicroInstruction] | None = None,
         source_map: dict[int, str] | None = None,
     ) -> None:
         self.datapath = DataPath(image, input_bytes, pmem_size=pmem_size, dmem_size=dmem_size)
-        self.control_store = control_store if control_store is not None else default_store()
+        if microprogram is None:
+            microprogram = MICROPROGRAM
+        if len(microprogram) != ROM_SIZE:
+            raise ValueError("недопустимый размер памяти микропрограмм")
+        self.microprogram = [row.copy() for row in microprogram]
         self.source_map = dict(source_map or {})
         self.mpc = 0
         self.ticks = 0
@@ -140,27 +148,30 @@ class Machine:
     def stopped(self) -> bool:
         return self.stop_reason is not None
 
-    def _next_mpc(self, signals: dict[str, int], old: DatapathRegisters) -> tuple[int, bool | None]:
-        mode = signals["next_mode"]
+    def _next_mpc(
+        self, signals: MicroInstruction, old: DatapathRegisters
+    ) -> tuple[int, bool | None]:
+        predicate = None
+        if Signal.IF_Z in signals:
+            predicate = bool(old.z)
+        elif Signal.IF_NZ in signals:
+            predicate = not old.z
 
-        if mode == 0:
-            return ((self.mpc + 1) & 0xFF, None)
-        if mode == 1:
-            return (signals["next_addr"], None)
-        if mode == 2:
+        # Выбором входа MUX управляет один сигнал. При ложном условии идём дальше.
+        mode = MpcSel.NEXT if predicate is False else select(signals, MpcSel)
+        if mode == MpcSel.DISPATCH:
             try:
                 decode(old.ir)
             except ValueError as error:
                 raise MachineFault("недопустимая машинная инструкция") from error
-            return (self.control_store.lut[old.ir >> 24], None)
-        if mode == 3:
-            return (0, None)
-        if mode in {6, 7}:
-            predicate = bool(old.z) == (mode == 6)
-            if predicate:
-                return signals["next_addr"], True
-            return ((self.mpc + 1) & 0xFF, False)
-        return (self.mpc, None)
+            return OPCODE_LUT[old.ir >> 24], predicate
+        if mode == MpcSel.FETCH:
+            return 0, predicate
+        if mode == MpcSel.NEXT:
+            return (self.mpc + 1) & 0xFF, predicate
+        if mode == MpcSel.JUMP:
+            return select(signals, NextAddr).address, predicate
+        return self.mpc, predicate
 
     def step_tick(self) -> TickRecord | None:
         if self.stopped:
@@ -168,28 +179,26 @@ class Machine:
 
         before = replace(self.datapath.state)
         mpc = self.mpc
-        word = None
-        signals: dict[str, int] = {}
+        signals = self.microprogram[mpc].copy()
         event = None
         predicate = None
         retired = False
 
         try:
             try:
-                word = self.control_store.read(mpc)
-                signals = self.control_store.decode(word)
+                validate(signals)
             except ValueError as error:
                 raise MachineFault("недопустимый микрокод") from error
 
-            if signals["stop"] == 2:
+            if Signal.TRAP in signals:
                 raise MachineFault("недопустимый микрокод")
 
             next_mpc, predicate = self._next_mpc(signals, before)
             event = self.datapath.apply(signals)
             self.mpc = next_mpc
-            retired = bool(signals["retire"])
+            retired = MpcSel.FETCH in signals or Signal.HALT in signals
             self.instructions += int(retired)
-            if signals["stop"] == 1:
+            if Signal.HALT in signals:
                 self.stop_reason = StopReason.HALT
 
         except MachineFault as error:
@@ -197,14 +206,13 @@ class Machine:
             self.fault_detail = error.detail
 
         self.ticks += 1
-        address = before.pc if mpc == 0 or signals.get("paddr_we") else before.pmar
+        address = before.pc if mpc == 0 else before.pc - 4
 
         return TickRecord(
             self.ticks,
             address,
             mpc,
             self.mpc,
-            word,
             signals,
             before,
             replace(self.datapath.state),

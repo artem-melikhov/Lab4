@@ -823,7 +823,7 @@ runs:
   output_hex: ''
   remaining_hex: ''
   stop_reason: input_exhausted
-  ticks: 11
+  ticks: 6
   instructions: 1
   registers:
   - 0
@@ -844,484 +844,10 @@ runs:
   - 4
   latches:
     pc: 24
-    pmar: 20
-    pmdr: 554696704
     ir: 554696704
-    a: 0
-    b: 0
-    r: 24
     c: 0
     z: 0
-    dmar: 0
-    dmdr: 0
-    iodr: 0
-  mpc: 89
-  memories:
-    pmem:
-      size: 4096
-      zero_fill: true
-      segments:
-      - address: 0
-        hex: '10'
-      - address: 2
-        hex: f0 1f 04
-      - address: 6
-        hex: f0 1f f4 ff
-      - address: 11
-        hex: 1f 01
-      - address: 14
-        hex: 10 22
-      - address: 18
-        hex: 0f 20
-      - address: 22
-        hex: 10 21
-      - address: 26
-        hex: 0f 20 fc ff ee 05
-      - address: 34
-        hex: fe 16 fc ff ee 05
-      - address: 42
-        hex: 8e 16
-      - address: 46
-        hex: 81 0c
-      - address: 50
-        hex: 18 17 0c
-      - address: 54
-        hex: 10 19 d0 ff f0 1f 01
-      - address: 62
-        hex: 88 05 ec ff
-      - address: 67
-        hex: 1f
-      - address: 70
-        hex: 8e 15 04
-      - address: 74
-        hex: ee 05
-      - address: 78
-        hex: fe 15 04
-      - address: 82
-        hex: ee 05
-      - address: 86
-        hex: 0f 20 c0
-      - address: 90
-        hex: 20 19 fc ff ee 05
-      - address: 98
-        hex: fe 16 fc ff ee 05
-      - address: 106
-        hex: 8e 16 fc ff ee 05
-      - address: 114
-        hex: 9e 16 fc ff ee 05
-      - address: 122
-        hex: ae 16 fc ff ee 05
-      - address: 130
-        hex: be 16
-      - address: 134
-        hex: 81 0c ff ff 92 05
-      - address: 142
-        hex: a0 0f
-      - address: 146
-        hex: aa 0e
-      - address: 150
-        hex: b0 0f
-      - address: 154
-        hex: bb 0e
-      - address: 158
-        hex: 08 18 70 ff f0 1f
-      - address: 166
-        hex: 50 0f 0a
-      - address: 170
-        hex: 55 0e 38
-      - address: 174
-        hex: 15 19 28
-      - address: 178
-        hex: 10 19 e8 ff b0 1a 14
-      - address: 186
-        hex: a9 1e
-      - address: 190
-        hex: 18 18 01
-      - address: 194
-        hex: 88 05
-      - address: 198
-        hex: 08 18 01
-      - address: 202
-        hex: aa 05 d0 ff
-      - address: 207
-        hex: 1f
-      - address: 210
-        hex: b0 0f 01
-      - address: 214
-        hex: bb 0e c4 ff
-      - address: 219
-        hex: 1f
-      - address: 222
-        hex: b0 0f 02
-      - address: 226
-        hex: bb 0e b8 ff
-      - address: 231
-        hex: 1f
-      - address: 234
-        hex: 1a 0c
-      - address: 238
-        hex: 2b 0c
-      - address: 242
-        hex: be 15 04
-      - address: 246
-        hex: ee 05
-      - address: 250
-        hex: ae 15 04
-      - address: 254
-        hex: ee 05
-      - address: 258
-        hex: 9e 15 04
-      - address: 262
-        hex: ee 05
-      - address: 266
-        hex: 8e 15 04
-      - address: 270
-        hex: ee 05
-      - address: 274
-        hex: fe 15 04
-      - address: 278
-        hex: ee 05
-      - address: 282
-        hex: 0f 20
-      - address: 286
-        hex: 10 0f
-      - address: 290
-        hex: 11 0e
-      - address: 294
-        hex: 20 0f 02
-      - address: 298
-        hex: 22 0e
-      - address: 302
-        hex: 0f 20 fc ff ee 05
-      - address: 310
-        hex: fe 16 fc ff ee 05
-      - address: 318
-        hex: 8e 16 fc ff ee 05
-      - address: 326
-        hex: 9e 16 fc ff ee 05
-      - address: 334
-        hex: ae 16 fc ff ee 05
-      - address: 342
-        hex: be 16 fc ff ee 05
-      - address: 350
-        hex: ce 16
-      - address: 354
-        hex: 80 0f
-      - address: 358
-        hex: 88 0e
-      - address: 362
-        hex: 90 0f
-      - address: 366
-        hex: 99 0e
-      - address: 370
-        hex: a0 0f
-      - address: 374
-        hex: aa 0e
-      - address: 378
-        hex: b0 0f
-      - address: 382
-        hex: bb 0e
-      - address: 386
-        hex: c0 0f 07
-      - address: 390
-        hex: cc 0e 88 fe f0 1f
-      - address: 398
-        hex: 50 0f 2d
-      - address: 402
-        hex: 55 0e 10
-      - address: 406
-        hex: 15 19
-      - address: 410
-        hex: 50 0f 2b
-      - address: 414
-        hex: 55 0e 14
-      - address: 418
-        hex: 15 19 14
-      - address: 423
-        hex: 1f
-      - address: 426
-        hex: 90 0f 01
-      - address: 430
-        hex: 99 0e
-      - address: 434
-        hex: c0 0f 08
-      - address: 438
-        hex: cc 0e 58 fe f0 1f
-      - address: 446
-        hex: 50 0f 0a
-      - address: 450
-        hex: 55 0e 50
-      - address: 454
-        hex: 15 19 ec ff b0 1a d0 ff 61 05
-      - address: 466
-        hex: 50 0f 09
-      - address: 470
-        hex: 55 0e 30
-      - address: 474
-        hex: 56 1c cc 0c 50 0f cc cc 55 0e 24
-      - address: 486
-        hex: 58 1c 04
-      - address: 490
-        hex: 85 1a 1c
-      - address: 494
-        hex: c6 1c
-      - address: 498
-        hex: 50 0f 0a
-      - address: 502
-        hex: 55 0e
-      - address: 505
-        hex: 50 88 06
-      - address: 509
-        hex: 60 88 01
-      - address: 514
-        hex: a0 0f 01
-      - address: 518
-        hex: aa 0e ac ff
-      - address: 523
-        hex: 1f
-      - address: 526
-        hex: b0 0f 01
-      - address: 530
-        hex: bb 0e a0 ff
-      - address: 535
-        hex: 1f 1c
-      - address: 538
-        hex: a0 19 18
-      - address: 542
-        hex: b0 1a 04
-      - address: 546
-        hex: 90 19
-      - address: 549
-        hex: 80 80 03
-      - address: 554
-        hex: 18 0c
-      - address: 558
-        hex: 20 0f
-      - address: 562
-        hex: 22 0e 10
-      - address: 567
-        hex: 1f
-      - address: 570
-        hex: 10 0f
-      - address: 574
-        hex: 11 0e
-      - address: 578
-        hex: 20 0f 01
-      - address: 582
-        hex: 22 0e
-      - address: 586
-        hex: ce 15 04
-      - address: 590
-        hex: ee 05
-      - address: 594
-        hex: be 15 04
-      - address: 598
-        hex: ee 05
-      - address: 602
-        hex: ae 15 04
-      - address: 606
-        hex: ee 05
-      - address: 610
-        hex: 9e 15 04
-      - address: 614
-        hex: ee 05
-      - address: 618
-        hex: 8e 15 04
-      - address: 622
-        hex: ee 05
-      - address: 626
-        hex: fe 15 04
-      - address: 630
-        hex: ee 05
-      - address: 634
-        hex: 0f 20 fc ff ee 05
-      - address: 642
-        hex: fe 16 f4 ff ee 05
-      - address: 650
-        hex: 2e 0c 20
-      - address: 654
-        hex: f0 1f 88 fd f0 1f
-      - address: 662
-        hex: 10 0f 0a
-      - address: 666
-        hex: 11 0e 6c fd f0 1f 0c
-      - address: 674
-        hex: ee 05
-      - address: 678
-        hex: fe 15 04
-      - address: 682
-        hex: ee 05
-      - address: 686
-        hex: 0f 20 fc ff ee 05
-      - address: 694
-        hex: 8e 16 fc ff ee 05
-      - address: 702
-        hex: 9e 16 fc ff ee 05
-      - address: 710
-        hex: ae 16 0b
-      - address: 714
-        hex: 82 05
-      - address: 718
-        hex: 08 18
-      - address: 722
-        hex: 91 0c
-      - address: 726
-        hex: a0 0f
-      - address: 730
-        hex: aa 0e
-      - address: 734
-        hex: 20 0f
-      - address: 738
-        hex: 22 0e 0c
-      - address: 742
-        hex: 10 1d
-      - address: 745
-        hex: 90 90 03
-      - address: 750
-        hex: a0 0f 01
-      - address: 754
-        hex: aa 0e
-      - address: 758
-        hex: 50 0f 0a
-      - address: 762
-        hex: 55 0e
-      - address: 765
-        hex: 50 69 0a
-      - address: 769
-        hex: 50 99 08 30
-      - address: 774
-        hex: 66 05 ff ff 88 05
-      - address: 782
-        hex: 68 18 01
-      - address: 786
-        hex: 22 05 e4 ff 90 1a 14
-      - address: 794
-        hex: a0 19
-      - address: 798
-        hex: 50 0f 2d
-      - address: 802
-        hex: 55 0e ff ff 88 05
-      - address: 810
-        hex: 58 18 01
-      - address: 814
-        hex: 22 05
-      - address: 818
-        hex: 18 0c
-      - address: 822
-        hex: ae 15 04
-      - address: 826
-        hex: ee 05
-      - address: 830
-        hex: 9e 15 04
-      - address: 834
-        hex: ee 05
-      - address: 838
-        hex: 8e 15 04
-      - address: 842
-        hex: ee 05
-      - address: 846
-        hex: 0f 20
-    dmem:
-      size: 8192
-      zero_fill: true
-      segments: []
-  trace_ranges:
-  - - 1
-    - 11
-  trace: |
-    tick=000001 ip=00000000 pc=00000000 ir=00000000 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=00000000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000002 ip=00000000 pc=00000000 ir=00000000 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=00000004/C0/Z0 rf=- mem=pmem.R4@00000000=1FF00010 io=- input_left=0
-    tick=000003 ip=00000000 pc=00000004 ir=1FF00010 mpc=02->03 word=0000008800000000 op=jal ra, 0x00000014
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000004 ip=00000000 pc=00000004 ir=1FF00010 mpc=03->56 word=0000000000000200 op=jal ra, 0x00000014
-      sig=next_mode=2 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000005 ip=00000000 pc=00000004 ir=1FF00010 mpc=56->09 word=0000000020280109 op=jal ra, 0x00000014
-      sig=next_addr=9,next_mode=1,alu_a=1,alu_b=1,r_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=00000014/C0/Z0 rf=- mem=- io=- input_left=0
-    tick=000006 ip=00000000 pc=00000014 ir=1FF00010 mpc=09->00 word=0000401D00000300 op=jal ra, 0x00000014
-      sig=next_mode=3,rf_we=1,wb_sel=2,pc_we=1,pc_check=1,retire=1 cond=- retire=1 instructions=1 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=ra=00000004 mem=- io=- input_left=0
-    tick=000007 ip=00000014 pc=00000014 ir=1FF00010 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=1FF00010 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000008 ip=00000014 pc=00000014 ir=1FF00010 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000000 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=00000018/C0/Z0 rf=- mem=pmem.R4@00000014=21100000 io=- input_left=0
-    tick=000009 ip=00000014 pc=00000018 ir=21100000 mpc=02->03 word=0000008800000000 op=in r1, 0
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000000 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000010 ip=00000014 pc=00000018 ir=21100000 mpc=03->59 word=0000000000000200 op=in r1, 0
-      sig=next_mode=2 cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000000 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000011 ip=00000014 pc=00000018 ir=21100000 mpc=59->59 word=000010000000010A op=in r1, 0
-      sig=next_addr=10,next_mode=1,io_rd=1 cond=- retire=0 instructions=1 stop=input_exhausted fault=входной поток исчерпан src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000000 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=- mem=- io=- input_left=0
-- name: binary
-  input_hex: 00 ff
-  output_hex: 00 ff
-  remaining_hex: ''
-  stop_reason: input_exhausted
-  ticks: 99
-  instructions: 15
-  registers:
-  - 0
-  - 255
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 8192
-  - 4
-  latches:
-    pc: 24
-    pmar: 20
-    pmdr: 554696704
-    ir: 554696704
-    a: 8
-    b: 0
-    r: 24
-    c: 0
-    z: 0
-    dmar: 0
-    dmdr: 0
-    iodr: 255
-  mpc: 89
+  mpc: 49
   memories:
     pmem:
       size: 4096
@@ -1694,140 +1220,548 @@ runs:
   trace_ranges:
   - - 1
     - 6
-  - - 26
-    - 39
-  - - 94
-    - 99
   trace: |
-    tick=000001 ip=00000000 pc=00000000 ir=00000000 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=00000000 A=00000000 B=00000000 R=00000000 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000001 ip=00000000 pc=00000004 ir=1FF00010 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=- rf=- mem=- io=- input_left=2
-    tick=000002 ip=00000000 pc=00000000 ir=00000000 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      alu=00000004/C0/Z0 rf=- mem=pmem.R4@00000000=1FF00010 io=- input_left=0
+    tick=000002 ip=00000000 pc=00000004 ir=1FF00010 mpc=01->2F op=jal ra, 0x00000014
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000003 ip=00000000 pc=00000014 ir=1FF00010 mpc=2F->00 op=jal ra, 0x00000014
+      sig=alu_a=PC,alu_b=SIMM16,alu_op=ADD,wb_sel=PC,rf_we,pc_we,mpc_sel=FETCH cond=- retire=1 instructions=1 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=00000014/C0/Z0 rf=ra=00000004 mem=- io=- input_left=0
+    tick=000004 ip=00000014 pc=00000018 ir=21100000 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=00000018/C0/Z0 rf=- mem=pmem.R4@00000014=21100000 io=- input_left=0
+    tick=000005 ip=00000014 pc=00000018 ir=21100000 mpc=01->31 op=in r1, 0
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=- rf=- mem=- io=- input_left=0
+    tick=000006 ip=00000014 pc=00000018 ir=21100000 mpc=31->31 op=in r1, 0
+      sig=wb_sel=INPUT,rf_we,io_rd,mpc_sel=FETCH cond=- retire=0 instructions=1 stop=input_exhausted fault=входной поток исчерпан src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=- rf=- mem=- io=- input_left=0
+- name: binary
+  input_hex: 00 ff
+  output_hex: 00 ff
+  remaining_hex: ''
+  stop_reason: input_exhausted
+  ticks: 48
+  instructions: 15
+  registers:
+  - 0
+  - 255
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 8192
+  - 4
+  latches:
+    pc: 24
+    ir: 554696704
+    c: 0
+    z: 0
+  mpc: 49
+  memories:
+    pmem:
+      size: 4096
+      zero_fill: true
+      segments:
+      - address: 0
+        hex: '10'
+      - address: 2
+        hex: f0 1f 04
+      - address: 6
+        hex: f0 1f f4 ff
+      - address: 11
+        hex: 1f 01
+      - address: 14
+        hex: 10 22
+      - address: 18
+        hex: 0f 20
+      - address: 22
+        hex: 10 21
+      - address: 26
+        hex: 0f 20 fc ff ee 05
+      - address: 34
+        hex: fe 16 fc ff ee 05
+      - address: 42
+        hex: 8e 16
+      - address: 46
+        hex: 81 0c
+      - address: 50
+        hex: 18 17 0c
+      - address: 54
+        hex: 10 19 d0 ff f0 1f 01
+      - address: 62
+        hex: 88 05 ec ff
+      - address: 67
+        hex: 1f
+      - address: 70
+        hex: 8e 15 04
+      - address: 74
+        hex: ee 05
+      - address: 78
+        hex: fe 15 04
+      - address: 82
+        hex: ee 05
+      - address: 86
+        hex: 0f 20 c0
+      - address: 90
+        hex: 20 19 fc ff ee 05
+      - address: 98
+        hex: fe 16 fc ff ee 05
+      - address: 106
+        hex: 8e 16 fc ff ee 05
+      - address: 114
+        hex: 9e 16 fc ff ee 05
+      - address: 122
+        hex: ae 16 fc ff ee 05
+      - address: 130
+        hex: be 16
+      - address: 134
+        hex: 81 0c ff ff 92 05
+      - address: 142
+        hex: a0 0f
+      - address: 146
+        hex: aa 0e
+      - address: 150
+        hex: b0 0f
+      - address: 154
+        hex: bb 0e
+      - address: 158
+        hex: 08 18 70 ff f0 1f
+      - address: 166
+        hex: 50 0f 0a
+      - address: 170
+        hex: 55 0e 38
+      - address: 174
+        hex: 15 19 28
+      - address: 178
+        hex: 10 19 e8 ff b0 1a 14
+      - address: 186
+        hex: a9 1e
+      - address: 190
+        hex: 18 18 01
+      - address: 194
+        hex: 88 05
+      - address: 198
+        hex: 08 18 01
+      - address: 202
+        hex: aa 05 d0 ff
+      - address: 207
+        hex: 1f
+      - address: 210
+        hex: b0 0f 01
+      - address: 214
+        hex: bb 0e c4 ff
+      - address: 219
+        hex: 1f
+      - address: 222
+        hex: b0 0f 02
+      - address: 226
+        hex: bb 0e b8 ff
+      - address: 231
+        hex: 1f
+      - address: 234
+        hex: 1a 0c
+      - address: 238
+        hex: 2b 0c
+      - address: 242
+        hex: be 15 04
+      - address: 246
+        hex: ee 05
+      - address: 250
+        hex: ae 15 04
+      - address: 254
+        hex: ee 05
+      - address: 258
+        hex: 9e 15 04
+      - address: 262
+        hex: ee 05
+      - address: 266
+        hex: 8e 15 04
+      - address: 270
+        hex: ee 05
+      - address: 274
+        hex: fe 15 04
+      - address: 278
+        hex: ee 05
+      - address: 282
+        hex: 0f 20
+      - address: 286
+        hex: 10 0f
+      - address: 290
+        hex: 11 0e
+      - address: 294
+        hex: 20 0f 02
+      - address: 298
+        hex: 22 0e
+      - address: 302
+        hex: 0f 20 fc ff ee 05
+      - address: 310
+        hex: fe 16 fc ff ee 05
+      - address: 318
+        hex: 8e 16 fc ff ee 05
+      - address: 326
+        hex: 9e 16 fc ff ee 05
+      - address: 334
+        hex: ae 16 fc ff ee 05
+      - address: 342
+        hex: be 16 fc ff ee 05
+      - address: 350
+        hex: ce 16
+      - address: 354
+        hex: 80 0f
+      - address: 358
+        hex: 88 0e
+      - address: 362
+        hex: 90 0f
+      - address: 366
+        hex: 99 0e
+      - address: 370
+        hex: a0 0f
+      - address: 374
+        hex: aa 0e
+      - address: 378
+        hex: b0 0f
+      - address: 382
+        hex: bb 0e
+      - address: 386
+        hex: c0 0f 07
+      - address: 390
+        hex: cc 0e 88 fe f0 1f
+      - address: 398
+        hex: 50 0f 2d
+      - address: 402
+        hex: 55 0e 10
+      - address: 406
+        hex: 15 19
+      - address: 410
+        hex: 50 0f 2b
+      - address: 414
+        hex: 55 0e 14
+      - address: 418
+        hex: 15 19 14
+      - address: 423
+        hex: 1f
+      - address: 426
+        hex: 90 0f 01
+      - address: 430
+        hex: 99 0e
+      - address: 434
+        hex: c0 0f 08
+      - address: 438
+        hex: cc 0e 58 fe f0 1f
+      - address: 446
+        hex: 50 0f 0a
+      - address: 450
+        hex: 55 0e 50
+      - address: 454
+        hex: 15 19 ec ff b0 1a d0 ff 61 05
+      - address: 466
+        hex: 50 0f 09
+      - address: 470
+        hex: 55 0e 30
+      - address: 474
+        hex: 56 1c cc 0c 50 0f cc cc 55 0e 24
+      - address: 486
+        hex: 58 1c 04
+      - address: 490
+        hex: 85 1a 1c
+      - address: 494
+        hex: c6 1c
+      - address: 498
+        hex: 50 0f 0a
+      - address: 502
+        hex: 55 0e
+      - address: 505
+        hex: 50 88 06
+      - address: 509
+        hex: 60 88 01
+      - address: 514
+        hex: a0 0f 01
+      - address: 518
+        hex: aa 0e ac ff
+      - address: 523
+        hex: 1f
+      - address: 526
+        hex: b0 0f 01
+      - address: 530
+        hex: bb 0e a0 ff
+      - address: 535
+        hex: 1f 1c
+      - address: 538
+        hex: a0 19 18
+      - address: 542
+        hex: b0 1a 04
+      - address: 546
+        hex: 90 19
+      - address: 549
+        hex: 80 80 03
+      - address: 554
+        hex: 18 0c
+      - address: 558
+        hex: 20 0f
+      - address: 562
+        hex: 22 0e 10
+      - address: 567
+        hex: 1f
+      - address: 570
+        hex: 10 0f
+      - address: 574
+        hex: 11 0e
+      - address: 578
+        hex: 20 0f 01
+      - address: 582
+        hex: 22 0e
+      - address: 586
+        hex: ce 15 04
+      - address: 590
+        hex: ee 05
+      - address: 594
+        hex: be 15 04
+      - address: 598
+        hex: ee 05
+      - address: 602
+        hex: ae 15 04
+      - address: 606
+        hex: ee 05
+      - address: 610
+        hex: 9e 15 04
+      - address: 614
+        hex: ee 05
+      - address: 618
+        hex: 8e 15 04
+      - address: 622
+        hex: ee 05
+      - address: 626
+        hex: fe 15 04
+      - address: 630
+        hex: ee 05
+      - address: 634
+        hex: 0f 20 fc ff ee 05
+      - address: 642
+        hex: fe 16 f4 ff ee 05
+      - address: 650
+        hex: 2e 0c 20
+      - address: 654
+        hex: f0 1f 88 fd f0 1f
+      - address: 662
+        hex: 10 0f 0a
+      - address: 666
+        hex: 11 0e 6c fd f0 1f 0c
+      - address: 674
+        hex: ee 05
+      - address: 678
+        hex: fe 15 04
+      - address: 682
+        hex: ee 05
+      - address: 686
+        hex: 0f 20 fc ff ee 05
+      - address: 694
+        hex: 8e 16 fc ff ee 05
+      - address: 702
+        hex: 9e 16 fc ff ee 05
+      - address: 710
+        hex: ae 16 0b
+      - address: 714
+        hex: 82 05
+      - address: 718
+        hex: 08 18
+      - address: 722
+        hex: 91 0c
+      - address: 726
+        hex: a0 0f
+      - address: 730
+        hex: aa 0e
+      - address: 734
+        hex: 20 0f
+      - address: 738
+        hex: 22 0e 0c
+      - address: 742
+        hex: 10 1d
+      - address: 745
+        hex: 90 90 03
+      - address: 750
+        hex: a0 0f 01
+      - address: 754
+        hex: aa 0e
+      - address: 758
+        hex: 50 0f 0a
+      - address: 762
+        hex: 55 0e
+      - address: 765
+        hex: 50 69 0a
+      - address: 769
+        hex: 50 99 08 30
+      - address: 774
+        hex: 66 05 ff ff 88 05
+      - address: 782
+        hex: 68 18 01
+      - address: 786
+        hex: 22 05 e4 ff 90 1a 14
+      - address: 794
+        hex: a0 19
+      - address: 798
+        hex: 50 0f 2d
+      - address: 802
+        hex: 55 0e ff ff 88 05
+      - address: 810
+        hex: 58 18 01
+      - address: 814
+        hex: 22 05
+      - address: 818
+        hex: 18 0c
+      - address: 822
+        hex: ae 15 04
+      - address: 826
+        hex: ee 05
+      - address: 830
+        hex: 9e 15 04
+      - address: 834
+        hex: ee 05
+      - address: 838
+        hex: 8e 15 04
+      - address: 842
+        hex: ee 05
+      - address: 846
+        hex: 0f 20
+    dmem:
+      size: 8192
+      zero_fill: true
+      segments: []
+  trace_ranges:
+  - - 1
+    - 6
+  - - 13
+    - 21
+  - - 43
+    - 48
+  trace: |
+    tick=000001 ip=00000000 pc=00000004 ir=1FF00010 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
       alu=00000004/C0/Z0 rf=- mem=pmem.R4@00000000=1FF00010 io=- input_left=2
-    tick=000003 ip=00000000 pc=00000004 ir=1FF00010 mpc=02->03 word=0000008800000000 op=jal ra, 0x00000014
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000002 ip=00000000 pc=00000004 ir=1FF00010 mpc=01->2F op=jal ra, 0x00000014
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
       alu=- rf=- mem=- io=- input_left=2
-    tick=000004 ip=00000000 pc=00000004 ir=1FF00010 mpc=03->56 word=0000000000000200 op=jal ra, 0x00000014
-      sig=next_mode=2 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000004 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=- rf=- mem=- io=- input_left=2
-    tick=000005 ip=00000000 pc=00000004 ir=1FF00010 mpc=56->09 word=0000000020280109 op=jal ra, 0x00000014
-      sig=next_addr=9,next_mode=1,alu_a=1,alu_b=1,r_we=1 cond=- retire=0 instructions=0 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000000
-      alu=00000014/C0/Z0 rf=- mem=- io=- input_left=2
-    tick=000006 ip=00000000 pc=00000014 ir=1FF00010 mpc=09->00 word=0000401D00000300 op=jal ra, 0x00000014
-      sig=next_mode=3,rf_we=1,wb_sel=2,pc_we=1,pc_check=1,retire=1 cond=- retire=1 instructions=1 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000003 ip=00000000 pc=00000014 ir=1FF00010 mpc=2F->00 op=jal ra, 0x00000014
+      sig=alu_a=PC,alu_b=SIMM16,alu_op=ADD,wb_sel=PC,rf_we,pc_we,mpc_sel=FETCH cond=- retire=1 instructions=1 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=ra=00000004 mem=- io=- input_left=2
-    ... ticks 7..25 omitted (19 ticks)
-    tick=000026 ip=0000000C pc=0000000C ir=1FF00004 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=1FF00004 A=00000004 B=00000000 R=0000000C C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000027 ip=0000000C pc=0000000C ir=1FF00004 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=22100001 A=00000004 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+      alu=00000014/C0/Z0 rf=ra=00000004 mem=- io=- input_left=2
+    tick=000004 ip=00000014 pc=00000018 ir=21100000 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=00000018/C0/Z0 rf=- mem=pmem.R4@00000014=21100000 io=- input_left=2
+    tick=000005 ip=00000014 pc=00000018 ir=21100000 mpc=01->31 op=in r1, 0
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=1 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=- rf=- mem=- io=- input_left=2
+    tick=000006 ip=00000014 pc=00000018 ir=21100000 mpc=31->00 op=in r1, 0
+      sig=wb_sel=INPUT,rf_we,io_rd,mpc_sel=FETCH cond=- retire=1 instructions=2 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=- rf=r1=00000000 mem=- io=IN0=00 input_left=1
+    ... ticks 7..12 omitted (6 ticks)
+    tick=000013 ip=0000000C pc=00000010 ir=22100001 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=00000010/C0/Z0 rf=- mem=pmem.R4@0000000C=22100001 io=- input_left=1
-    tick=000028 ip=0000000C pc=00000010 ir=22100001 mpc=02->03 word=0000008800000000 op=out r1, 1
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=22100001 A=00000004 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000014 ip=0000000C pc=00000010 ir=22100001 mpc=01->32 op=out r1, 1
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=- rf=- mem=- io=- input_left=1
-    tick=000029 ip=0000000C pc=00000010 ir=22100001 mpc=03->5A word=0000000000000200 op=out r1, 1
-      sig=next_mode=2 cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=22100001 A=00000004 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000030 ip=0000000C pc=00000010 ir=22100001 mpc=5A->5B word=0000000013000000 op=out r1, 1
-      sig=read_a=3,ab_we=1 cond=- retire=0 instructions=4 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=22100001 A=00000000 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000031 ip=0000000C pc=00000010 ir=22100001 mpc=5B->00 word=0000600000000300 op=out r1, 1
-      sig=next_mode=3,io_wr=1,retire=1 cond=- retire=1 instructions=5 stop=- fault=- src="io.asm:6"
-      PMAR=0000000C PMDR=22100001 A=00000000 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000015 ip=0000000C pc=00000010 ir=22100001 mpc=32->00 op=out r1, 1
+      sig=read_b=REG1,io_wr,mpc_sel=FETCH cond=- retire=1 instructions=5 stop=- fault=- src="io.asm:6"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=- rf=- mem=- io=OUT1=00 input_left=1
-    tick=000032 ip=00000010 pc=00000010 ir=22100001 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=22100001 A=00000000 B=00000000 R=00000010 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000033 ip=00000010 pc=00000010 ir=22100001 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000016 ip=00000010 pc=00000014 ir=200F0000 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=00000014/C0/Z0 rf=- mem=pmem.R4@00000010=200F0000 io=- input_left=1
-    tick=000034 ip=00000010 pc=00000014 ir=200F0000 mpc=02->03 word=0000008800000000 op=jalr r0, ra, 0
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000017 ip=00000010 pc=00000014 ir=200F0000 mpc=01->30 op=jalr r0, ra, 0
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=- rf=- mem=- io=- input_left=1
-    tick=000035 ip=00000010 pc=00000014 ir=200F0000 mpc=03->57 word=0000000000000200 op=jalr r0, ra, 0
-      sig=next_mode=2 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000000 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000036 ip=00000010 pc=00000014 ir=200F0000 mpc=57->58 word=000000001D000000 op=jalr r0, ra, 0
-      sig=read_a=1,read_b=3,ab_we=1 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000008 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
-      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    tick=000037 ip=00000010 pc=00000014 ir=200F0000 mpc=58->09 word=0000000020200109 op=jalr r0, ra, 0
-      sig=next_addr=9,next_mode=1,alu_b=1,r_we=1 cond=- retire=0 instructions=5 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000008 B=00000000 R=00000008 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000018 ip=00000010 pc=00000008 ir=200F0000 mpc=30->00 op=jalr r0, ra, 0
+      sig=read_a=REG2,alu_a=RF1,alu_b=SIMM16,alu_op=ADD,wb_sel=PC,rf_we,pc_we,mpc_sel=FETCH cond=- retire=1 instructions=6 stop=- fault=- src="io.asm:7"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=00000008/C0/Z0 rf=- mem=- io=- input_left=1
-    tick=000038 ip=00000010 pc=00000008 ir=200F0000 mpc=09->00 word=0000401D00000300 op=jalr r0, ra, 0
-      sig=next_mode=3,rf_we=1,wb_sel=2,pc_we=1,pc_check=1,retire=1 cond=- retire=1 instructions=6 stop=- fault=- src="io.asm:7"
-      PMAR=00000010 PMDR=200F0000 A=00000008 B=00000000 R=00000008 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000019 ip=00000008 pc=0000000C ir=1F00FFF4 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=6 stop=- fault=- src="cat.asm:8"
+      C=0->0 Z=0->0
+      r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
+      alu=0000000C/C0/Z0 rf=- mem=pmem.R4@00000008=1F00FFF4 io=- input_left=1
+    tick=000020 ip=00000008 pc=0000000C ir=1F00FFF4 mpc=01->2F op=jal r0, 0x00000000
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=6 stop=- fault=- src="cat.asm:8"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=- rf=- mem=- io=- input_left=1
-    tick=000039 ip=00000008 pc=00000008 ir=200F0000 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=6 stop=- fault=- src="cat.asm:8"
-      PMAR=00000008 PMDR=200F0000 A=00000008 B=00000000 R=00000008 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=00
+    tick=000021 ip=00000008 pc=00000000 ir=1F00FFF4 mpc=2F->00 op=jal r0, 0x00000000
+      sig=alu_a=PC,alu_b=SIMM16,alu_op=ADD,wb_sel=PC,rf_we,pc_we,mpc_sel=FETCH cond=- retire=1 instructions=7 stop=- fault=- src="cat.asm:8"
+      C=0->0 Z=0->0
       r0=00000000 r1=00000000 r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
-      alu=- rf=- mem=- io=- input_left=1
-    ... ticks 40..93 omitted (54 ticks)
-    tick=000094 ip=00000000 pc=00000014 ir=1FF00010 mpc=09->00 word=0000401D00000300 op=jal ra, 0x00000014
-      sig=next_mode=3,rf_we=1,wb_sel=2,pc_we=1,pc_check=1,retire=1 cond=- retire=1 instructions=15 stop=- fault=- src="cat.asm:6"
-      PMAR=00000000 PMDR=1FF00010 A=00000008 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
-      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=ra=00000004 mem=- io=- input_left=0
-    tick=000095 ip=00000014 pc=00000014 ir=1FF00010 mpc=00->01 word=0000002000000000 op=<fetch>
-      sig=paddr_we=1 cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=1FF00010 A=00000008 B=00000000 R=00000014 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
-      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=00000000/C1/Z1 rf=- mem=- io=- input_left=1
+    ... ticks 22..42 omitted (21 ticks)
+    tick=000043 ip=00000000 pc=00000004 ir=1FF00010 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=14 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
+      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
+      alu=00000004/C0/Z0 rf=- mem=pmem.R4@00000000=1FF00010 io=- input_left=0
+    tick=000044 ip=00000000 pc=00000004 ir=1FF00010 mpc=01->2F op=jal ra, 0x00000014
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=14 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
+      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000008
       alu=- rf=- mem=- io=- input_left=0
-    tick=000096 ip=00000014 pc=00000014 ir=1FF00010 mpc=01->02 word=0000004020680000 op=<fetch>
-      sig=alu_a=1,alu_b=3,r_we=1,pm_rd=1 cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000008 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
+    tick=000045 ip=00000000 pc=00000014 ir=1FF00010 mpc=2F->00 op=jal ra, 0x00000014
+      sig=alu_a=PC,alu_b=SIMM16,alu_op=ADD,wb_sel=PC,rf_we,pc_we,mpc_sel=FETCH cond=- retire=1 instructions=15 stop=- fault=- src="cat.asm:6"
+      C=0->0 Z=0->0
+      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
+      alu=00000014/C0/Z0 rf=ra=00000004 mem=- io=- input_left=0
+    tick=000046 ip=00000014 pc=00000018 ir=21100000 mpc=00->01 op=<fetch>
+      sig=alu_a=PC,alu_b=FOUR,alu_op=ADD,pc_we,pm_rd,ir_we,mpc_sel=NEXT cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
       r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
       alu=00000018/C0/Z0 rf=- mem=pmem.R4@00000014=21100000 io=- input_left=0
-    tick=000097 ip=00000014 pc=00000018 ir=21100000 mpc=02->03 word=0000008800000000 op=in r1, 0
-      sig=pc_we=1,ir_we=1 cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000008 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
+    tick=000047 ip=00000014 pc=00000018 ir=21100000 mpc=01->31 op=in r1, 0
+      sig=mpc_sel=DISPATCH cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
+      C=0->0 Z=0->0
       r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
       alu=- rf=- mem=- io=- input_left=0
-    tick=000098 ip=00000014 pc=00000018 ir=21100000 mpc=03->59 word=0000000000000200 op=in r1, 0
-      sig=next_mode=2 cond=- retire=0 instructions=15 stop=- fault=- src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000008 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
-      r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
-      alu=- rf=- mem=- io=- input_left=0
-    tick=000099 ip=00000014 pc=00000018 ir=21100000 mpc=59->59 word=000010000000010A op=in r1, 0
-      sig=next_addr=10,next_mode=1,io_rd=1 cond=- retire=0 instructions=15 stop=input_exhausted fault=входной поток исчерпан src="io.asm:10"
-      PMAR=00000014 PMDR=21100000 A=00000008 B=00000000 R=00000018 C=0->0 Z=0->0 DMAR=00000000 DMDR=00000000 IODR=FF
+    tick=000048 ip=00000014 pc=00000018 ir=21100000 mpc=31->31 op=in r1, 0
+      sig=wb_sel=INPUT,rf_we,io_rd,mpc_sel=FETCH cond=- retire=0 instructions=15 stop=input_exhausted fault=входной поток исчерпан src="io.asm:10"
+      C=0->0 Z=0->0
       r0=00000000 r1=000000FF r2=00000000 r3=00000000 r4=00000000 r5=00000000 r6=00000000 r7=00000000 r8=00000000 r9=00000000 r10=00000000 r11=00000000 r12=00000000 r13=00000000 sp=00002000 ra=00000004
       alu=- rf=- mem=- io=- input_left=0
